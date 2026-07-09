@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narrative Tenses Practice – AceLingua</title>
+  <style>
+    /* ============================================================
+       AceLingua Colors – CSS HEX
+       ============================================================ */
+    :root {
+      --red: #ff0000ff;
+      --school-bus-yellow: #fdc20aff;
+      --baltic-blue: #065e93ff;
+      --pure-red: #f70000ff;
+
+      --red-hsl: hsla(0, 100%, 50%, 1);
+      --school-bus-yellow-hsl: hsla(45, 98%, 52%, 1);
+      --baltic-blue-hsl: hsla(203, 92%, 30%, 1);
+      --pure-red-hsl: hsla(0, 100%, 48%, 1);
+
+      --red-rgb: rgba(255, 0, 0, 1);
+      --school-bus-yellow-rgb: rgba(253, 194, 10, 1);
+      --baltic-blue-rgb: rgba(6, 94, 147, 1);
+      --pure-red-rgb: rgba(247, 0, 0, 1);
+
+      --gradient-top: linear-gradient(0deg, #ff0000ff, #fdc20aff, #065e93ff, #f70000ff);
+      --gradient-right: linear-gradient(90deg, #ff0000ff, #fdc20aff, #065e93ff, #f70000ff);
+      --gradient-bottom: linear-gradient(180deg, #ff0000ff, #fdc20aff, #065e93ff, #f70000ff);
+      --gradient-left: linear-gradient(270deg, #ff0000ff, #fdc20aff, #065e93ff, #f70000ff);
+      --gradient-top-right: linear-gradient(45deg, #ff0000ff, #fdc20aff, #065e93ff, #f70000ff);
+      --gradient-bottom-right: linear-gradient(135deg, #ff0000ff, #fdc20aff, #065e93ff, #f70000ff);
+      --gradient-top-left: linear-gradient(225deg, #ff0000ff, #fdc20aff, #065e93ff, #f70000ff);
+      --gradient-bottom-left: linear-gradient(315deg, #ff0000ff, #fdc20aff, #065e93ff, #f70000ff);
+      --gradient-radial: radial-gradient(#ff0000ff, #fdc20aff, #065e93ff, #f70000ff);
+    }
+
+    /* ============================================================
+       Global Reset & Typography
+       ============================================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #f4f6f9;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 820px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.5rem 2.8rem;
+      box-shadow: 0 20px 60px rgba(6, 94, 147, 0.15);
+      border-top: 8px solid var(--baltic-blue);
+      transition: box-shadow 0.25s ease;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--baltic-blue);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #4a5c6e;
+      margin-left: 0.5rem;
+    }
+
+    .subhead {
+      color: #2c3e50;
+      border-left: 6px solid var(--school-bus-yellow);
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      background: #fafbfc;
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+    }
+
+    .story {
+      background: #f9fafc;
+      padding: 1.8rem 2rem;
+      border-radius: 18px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #1e2a36;
+      margin-bottom: 2.2rem;
+      border: 1px solid #e9edf2;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .story p {
+      margin-bottom: 0.5rem;
+    }
+
+    .story p:last-child {
+      margin-bottom: 0;
+    }
+
+    .gap-select {
+      display: inline-block;
+      min-width: 130px;
+      padding: 0.15rem 0.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      border: 2px solid var(--baltic-blue);
+      border-radius: 10px;
+      background: white;
+      color: #0b2a3f;
+      cursor: pointer;
+      transition: border 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .gap-select:focus {
+      outline: none;
+      border-color: var(--school-bus-yellow);
+      box-shadow: 0 0 0 4px rgba(253, 194, 10, 0.25);
+    }
+
+    .gap-select.correct {
+      border-color: #0f7b3a;
+      background: #e6f5ed;
+    }
+
+    .gap-select.incorrect {
+      border-color: var(--pure-red);
+      background: #fde8e8;
+    }
+
+    .story strong {
+      color: var(--baltic-blue);
+      font-weight: 600;
+    }
+
+    /* ---- Submit & Reset ---- */
+    .actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.8rem 2.8rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 60px;
+      background: var(--baltic-blue);
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 6px 18px rgba(6, 94, 147, 0.25);
+      letter-spacing: 0.3px;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(6, 94, 147, 0.3);
+      background: #074f7a;
+    }
+
+    .btn:active {
+      transform: translateY(0px);
+      box-shadow: 0 4px 12px rgba(6, 94, 147, 0.2);
+    }
+
+    .btn-reset {
+      background: #e0e5ec;
+      color: #1e2a36;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-reset:hover {
+      background: #d0d7e0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ---- Score ---- */
+    .score {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--baltic-blue);
+      background: #eff3f8;
+      padding: 0.75rem 1.5rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin-left: auto;
+      margin-right: auto;
+      width: auto;
+      min-width: 160px;
+    }
+
+    .score span {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--pure-red);
+    }
+
+    .score-wrap {
+      text-align: center;
+    }
+
+    /* ---- Footer ---- */
+    .footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b7d8e;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.5rem;
+    }
+
+    .footer a {
+      color: var(--baltic-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 640px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+      .story {
+        padding: 1.2rem 1rem;
+        font-size: 1rem;
+      }
+      .gap-select {
+        min-width: 110px;
+        font-size: 0.95rem;
+        margin: 0.1rem 0;
+      }
+      h1 {
+        font-size: 1.6rem;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 0.7rem 1.8rem;
+        font-size: 1rem;
+        width: 100%;
+      }
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* ---- Utility ---- */
+    .text-baltic { color: var(--baltic-blue); }
+    .text-pure-red { color: var(--pure-red); }
+    .text-school-yellow { color: var(--school-bus-yellow); }
+    .bg-baltic { background: var(--baltic-blue); }
+    .bg-school-yellow { background: var(--school-bus-yellow); }
+  </style>
+</head>
+<body>
+
+<div class="container" id="app">
+
+  <h1>
+    📘 Narrative Tenses
+    <small>B2 Practice</small>
+  </h1>
+
+  <div class="subhead">
+    Read the story and choose the correct verb tense for each gap.
+  </div>
+
+  <!-- ===== STORY WITH DROPDOWNS ===== -->
+  <div class="story" id="storyContainer">
+    <p>
+      It all started on a rainy Tuesday morning. David
+      <select class="gap-select" data-q="1" id="q1">
+        <option value="">— choose —</option>
+      </select>
+      to the train station when he
+      <select class="gap-select" data-q="2" id="q2">
+        <option value="">— choose —</option>
+      </select>
+      a man in a grey suit running frantically toward him. The man
+      <select class="gap-select" data-q="3" id="q3">
+        <option value="">— choose —</option>
+      </select>
+      his briefcase just moments earlier, and he
+      <select class="gap-select" data-q="4" id="q4">
+        <option value="">— choose —</option>
+      </select>
+      for it everywhere.
+    </p>
+    <p>
+      David
+      <select class="gap-select" data-q="5" id="q5">
+        <option value="">— choose —</option>
+      </select>
+      down to pick up the briefcase when the man
+      <select class="gap-select" data-q="6" id="q6">
+        <option value="">— choose —</option>
+      </select>
+      , out of breath. "Thank you!" the man said. "I
+      <select class="gap-select" data-q="7" id="q7">
+        <option value="">— choose —</option>
+      </select>
+      that briefcase for ten years, and it has everything I need for my meeting today."
+    </p>
+    <p>
+      Just as the man
+      <select class="gap-select" data-q="8" id="q8">
+        <option value="">— choose —</option>
+      </select>
+      for the briefcase, a strong gust of wind
+      <select class="gap-select" data-q="9" id="q9">
+        <option value="">— choose —</option>
+      </select>
+      it out of his hands and into the street. A red car
+      <select class="gap-select" data-q="10" id="q10">
+        <option value="">— choose —</option>
+      </select>
+      toward it, and David had only a split second to react.
+    </p>
+  </div>
+
+  <!-- ===== ACTIONS ===== -->
+  <div class="actions">
+    <button class="btn" id="checkBtn">✔ Check Answers</button>
+    <button class="btn btn-reset" id="resetBtn">⟳ Reset</button>
+  </div>
+
+  <!-- ===== SCORE ===== -->
+  <div class="score-wrap">
+    <div class="score" id="scoreDisplay">
+      Score: <span id="scoreNum">0</span> / 10
+    </div>
+  </div>
+
+  <div class="footer">
+    <span style="color: var(--baltic-blue); font-weight:600;">AceLingua</span> &nbsp;·&nbsp; Narrative Tenses Practice
+  </div>
+</div>
+
+<script>
+  (function() {
+    'use strict';
+
+    // ============================================================
+    // 1. DATA – Each question: correct answer + 2 distractors
+    //    The correct answer position will be randomized per select
+    // ============================================================
+    const questions = [
+      {
+        id: 1,
+        correct: 'was walking',
+        distractors: ['walked', 'had walked']
+      },
+      {
+        id: 2,
+        correct: 'noticed',
+        distractors: ['was noticing', 'had noticed']
+      },
+      {
+        id: 3,
+        correct: 'had dropped',
+        distractors: ['dropped', 'was dropping']
+      },
+      {
+        id: 4,
+        correct: 'was looking',
+        distractors: ['looked', 'had looked']
+      },
+      {
+        id: 5,
+        correct: 'bent',
+        distractors: ['was bending', 'had bent']
+      },
+      {
+        id: 6,
+        correct: 'arrived',
+        distractors: ['was arriving', 'had arrived']
+      },
+      {
+        id: 7,
+        correct: 'had carried',
+        distractors: ['carried', 'was carrying']
+      },
+      {
+        id: 8,
+        correct: 'reached',
+        distractors: ['was reaching', 'had reached']
+      },
+      {
+        id: 9,
+        correct: 'blew',
+        distractors: ['was blowing', 'had blown']
+      },
+      {
+        id: 10,
+        correct: 'was speeding',
+        distractors: ['sped', 'had sped']
+      }
+    ];
+
+    // ============================================================
+    // 2. Shuffle helper (Fisher–Yates)
+    // ============================================================
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ============================================================
+    // 3. Populate each <select> with shuffled options
+    //    Correct answer placed at a random position (0,1,2)
+    // ============================================================
+    function populateDropdowns() {
+      questions.forEach((q, index) => {
+        const select = document.getElementById('q' + q.id);
+        if (!select) return;
+
+        // Build array of 3 options: [correct, distractor1, distractor2]
+        const options = [q.correct, ...q.distractors];
+        const shuffled = shuffleArray(options);
+
+        // Clear existing options (keep the first "— choose —" if present)
+        // We'll rebuild from scratch for cleanliness
+        select.innerHTML = '';
+
+        // Add placeholder
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = '— choose —';
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        select.appendChild(placeholder);
+
+        // Add shuffled options
+        shuffled.forEach((text) => {
+          const opt = document.createElement('option');
+          opt.value = text;
+          opt.textContent = text;
+          select.appendChild(opt);
+        });
+
+        // Store the correct answer on the select element for checking
+        select.dataset.correct = q.correct;
+      });
+    }
+
+    // ============================================================
+    // 4. Check answers
+    // ============================================================
+    function checkAnswers() {
+      let score = 0;
+      const selects = document.querySelectorAll('.gap-select');
+
+      selects.forEach((select) => {
+        const selected = select.value;
+        const correct = select.dataset.correct;
+
+        // Reset previous styling
+        select.classList.remove('correct', 'incorrect');
+
+        if (selected === correct) {
+          score++;
+          select.classList.add('correct');
+        } else if (selected !== '' && selected !== correct) {
+          select.classList.add('incorrect');
+        }
+        // If still placeholder (''), do nothing (no style)
+      });
+
+      document.getElementById('scoreNum').textContent = score;
+      return score;
+    }
+
+    // ============================================================
+    // 5. Reset – clear styles and reset selects to placeholder
+    // ============================================================
+    function resetActivity() {
+      const selects = document.querySelectorAll('.gap-select');
+      selects.forEach((select) => {
+        select.classList.remove('correct', 'incorrect');
+        // Reset to first option (placeholder)
+        select.selectedIndex = 0;
+      });
+      document.getElementById('scoreNum').textContent = '0';
+    }
+
+    // ============================================================
+    // 6. Re-populate with new random positions (optional "reshuffle")
+    //    Called on reset to keep correct answer positions unpredictable
+    // ============================================================
+    function reshuffleAll() {
+      // First clear styles and score
+      resetActivity();
+      // Then re-populate dropdowns with shuffled orders
+      populateDropdowns();
+    }
+
+    // ============================================================
+    // 7. Init on page load
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initial population
+      populateDropdowns();
+
+      // Set up event listeners
+      document.getElementById('checkBtn').addEventListener('click', checkAnswers);
+      document.getElementById('resetBtn').addEventListener('click', reshuffleAll);
+
+      // Optional: pressing Enter anywhere doesn't submit – no form
+    });
+
+  })();
+</script>
+
+</body>
+</html>
